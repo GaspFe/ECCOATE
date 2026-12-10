@@ -1,3 +1,4 @@
+import html
 import logging
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
@@ -9,9 +10,10 @@ BOT_TOKEN = "9137295823:AAGXWKhREtgWPrG1tg58cOyfhWIyxEvSYKc"
 MINI_APP_URL = "https://gaspfe.github.io/Python_work/"
 WELCOME_PHOTO = "benvenuto.jpg"
 SUPPORT_USERNAME = "Pitoneaustrale"
+SECOND_CONTACT_USERNAME = "arsss_up28"
 
 INFO_TEXT = (
-    "ℹ️ *INFORMAZIONI* ℹ️\n\n"
+    "ℹ️ <b>INFORMAZIONI</b> ℹ️\n\n"
     "Si accettano ordini 24/7.\n\n"
     "Per pacchi persi/sequestrati abbiamo disponibile:\n"
     "RESHIP 100%\n\n"
@@ -28,10 +30,12 @@ INFO_TEXT = (
     "• OGNI SPEDIZIONE VIENE EVASA IN MAX 72H\n"
     "• REFUND SOLO DOPO 30 GIORNI LAVORATIVI"
 )
+
 CONTACTS_TEXT = (
-    "📞 *CONTATTI UTILI*\n\n"
-    "Per qualsiasi problema, dubbio o informazione, puoi scrivere direttamente al nostro supporto ufficiale:\n\n"
-    f"👉 Contatta l'admin: @{SUPPORT_USERNAME}"
+    "📞 <b>CONTATTI UTILI</b>\n\n"
+    "Per qualsiasi problema, dubbio o informazione, puoi scrivere direttamente ai nostri contatti ufficiali:\n\n"
+    f"👉 Contatto 1: @{html.escape(SUPPORT_USERNAME)}\n"
+    f"👉 Contatto 2: @{html.escape(SECOND_CONTACT_USERNAME)}"
 )
 # ==============================================================================
 
@@ -56,6 +60,8 @@ def get_main_keyboard() -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(keyboard)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if update.message is None:
+        return
     with open(WELCOME_PHOTO, "rb") as photo:
         await update.message.reply_photo(
             photo=photo,
@@ -64,6 +70,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     query = update.callback_query
+    if query is None or query.message is None:
+        return
     await query.answer()
 
     if query.data == "show_info":
@@ -73,17 +81,18 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         ])
         await query.message.reply_text(
             text=INFO_TEXT,
-            parse_mode="Markdown",
+            parse_mode="HTML",
             reply_markup=back_keyboard
         )
     elif query.data == "show_contacts":
         back_keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton(text="💬 Scrivi su Telegram", url=f"https://t.me/{SUPPORT_USERNAME}")],
+            [InlineKeyboardButton(text="💬 Contatto 1", url=f"https://t.me/{SUPPORT_USERNAME}")],
+            [InlineKeyboardButton(text="💬 Contatto 2", url=f"https://t.me/{SECOND_CONTACT_USERNAME}")],
             [InlineKeyboardButton(text="⬅️ Chiudi", callback_data="close_info")]
         ])
         await query.message.reply_text(
             text=CONTACTS_TEXT,
-            parse_mode="Markdown",
+            parse_mode="HTML",
             reply_markup=back_keyboard
         )
     elif query.data == "close_info":
