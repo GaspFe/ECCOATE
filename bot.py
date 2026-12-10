@@ -5,7 +5,7 @@ from telegram.ext import Application, CommandHandler, CallbackQueryHandler, Cont
 # ==============================================================================
 # CONFIGURAZIONE DEL BOT
 # ==============================================================================
-BOT_TOKEN = "9277326284:AAHsztFjPRlxkJ5vsdeorkHu0nQmHXevgco"
+BOT_TOKEN = "9137295823:AAGXWKhREtgWPrG1tg58cOyfhWIyxEvSYKc"
 MINI_APP_URL = "https://gaspfe.github.io/Python_work/"
 WELCOME_PHOTO = "benvenuto.jpg"
 SUPPORT_USERNAME = "Pitoneaustrale"
