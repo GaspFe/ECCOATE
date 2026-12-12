@@ -10,15 +10,17 @@ BOT_TOKEN = "9137295823:AAGXWKhREtgWPrG1tg58cOyfhWIyxEvSYKc"
 MINI_APP_URL = "https://gaspfe.github.io/Python_work/"
 WELCOME_PHOTO = "benvenuto.jpg"
 SUPPORT_USERNAME = "Pitoneaustrale"
-SECOND_CONTACT_USERNAME = "arsss_up28"
+PAYMENT_CONTACT_USERNAME = "arsss_up28"
 
 INFO_TEXT = (
     "ℹ️ <b>INFORMAZIONI</b> ℹ️\n\n"
     "Si accettano ordini 24/7.\n\n"
     "Per pacchi persi/sequestrati abbiamo disponibile:\n"
     "RESHIP 100%\n\n"
-    "Si effettuano spedizioni con CORRIERE TRACCIATO indifferentemente dal quantitativo di prodotto.\n\n"
-    "🚚 CORRIERE 20€💰\n\n"
+    "🚚 SPEDIZIONE GRATUITA con corriere tracciato.\n\n"
+    "💳 <b>PAGAMENTI ACCETTATI:</b>\n"
+    "• CRYPTO\n"
+    "• PAGAMENTO ALLA CONSEGNA POSTEITALIANE +20€\n\n"
     "• RESHIP 100% PER NOSTRO ERRORE\n"
     "• NO REFUND PER INDIRIZZO/DESTINATARIO ERRATO (errore acquirente)\n"
     "• NO REFUND PER MANCATO RITIRO\n"
@@ -34,8 +36,8 @@ INFO_TEXT = (
 CONTACTS_TEXT = (
     "📞 <b>CONTATTI UTILI</b>\n\n"
     "Per qualsiasi problema, dubbio o informazione, puoi scrivere direttamente ai nostri contatti ufficiali:\n\n"
-    f"👉 Contatto 1: @{html.escape(SUPPORT_USERNAME)}\n"
-    f"👉 Contatto 2: @{html.escape(SECOND_CONTACT_USERNAME)}"
+    f"👉 Contatto supporto: @{html.escape(SUPPORT_USERNAME)}\n"
+    f"💳 Contatto pagamenti: @{html.escape(PAYMENT_CONTACT_USERNAME)}"
 )
 # ==============================================================================
 
@@ -86,8 +88,8 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         )
     elif query.data == "show_contacts":
         back_keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton(text="💬 Contatto 1", url=f"https://t.me/{SUPPORT_USERNAME}")],
-            [InlineKeyboardButton(text="💬 Contatto 2", url=f"https://t.me/{SECOND_CONTACT_USERNAME}")],
+            [InlineKeyboardButton(text="💬 Contatto supporto", url=f"https://t.me/{SUPPORT_USERNAME}")],
+            [InlineKeyboardButton(text="💳 Contatto pagamenti", url=f"https://t.me/{PAYMENT_CONTACT_USERNAME}")],
             [InlineKeyboardButton(text="⬅️ Chiudi", callback_data="close_info")]
         ])
         await query.message.reply_text(
